@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "915004264710",
+    "firebase_url": "https://estilos-lilis-default-rtdb.firebaseio.com",
+    "project_id": "estilos-lilis",
+    "storage_bucket": "estilos-lilis.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:915004264710:android:ea97c482c2ca4464030e87",
+        "android_client_info": {
+          "package_name": "com.adso.estilos_lili"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASmxRuWW9Gu4P0aulvxvbXyP_vfY7UXx4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

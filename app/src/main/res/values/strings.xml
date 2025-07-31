@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name and General -->
+    <string name="app_name">Estilos_lili</string>
+    <string name="fcm_default_channel">fcm_default_channel</string>
+    <string name="title_activity_maps">MapsActivity</string>
+    <string name="app_logo">App Logo</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Login</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login_button">Login</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="no_account_register">Don’t have an account? Register</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Register</string>
+    <string name="full_name">Full Name</string>
+    <string name="register_button">Register</string>
+    <string name="have_account_login">Already have an account? Login</string>
+
+    <!-- Recover Password Screen -->
+    <string name="recover_title">Recover Password</string>
+    <string name="send_recovery_email">Send Recovery Email</string>
+
+    <!-- Gallery and Images -->
+    <string name="gallery_image">Gallery image</string>
+    <string name="no_service_specified">No service specified</string>
+    <string name="delete_image">Delete image</string>
+    <string name="back_to_home">Back to home</string>
+    <string name="add_image">Add image</string>
+
+    <!-- Product Card -->
+    <string name="product_image_description">Description of the product image</string>
+    <string name="placeholder_product_name">Product Name</string>
+    <string name="placeholder_product_price">$0.00</string>
+
+    <!-- Product Management -->
+    <string name="product_image">Imagen del producto</string>
+    <string name="product_name">Nombre del producto</string>
+    <string name="product_price">$0.00</string>
+    <string name="products">Productos</string>
+    <string name="add_new_product">Agregar nuevo producto</string>
+    <string name="enter_product_name">Ingrese el nombre del producto</string>
+    <string name="enter_product_price">Ingrese el precio del producto</string>
+    <string name="price_must_be_positive">El precio debe ser mayor a cero</string>
+    <string name="invalid_price">Ingrese un precio válido</string>
+    <string name="enter_description">Ingrese una descripción</string>
+    <string name="enter_supplier">Ingrese un proveedor</string>
+    <string name="error_upload_image">Error al subir imagen: %1$s</string>
+    <string name="error_save_product">Error al guardar producto: %1$s</string>
+    <string name="error_update_product">Error al actualizar producto: %1$s</string>
+    <string name="error_load_products">Error al cargar productos: %1$s</string>
+    <string name="error_search_products">Error al buscar productos: %1$s</string>
+    <string name="error_filter_products">Error al filtrar productos: %1$s</string>
+    <string name="error_delete_product">Error al eliminar producto: %1$s</string>
+    <string name="min_price_less_than_max">El precio mínimo debe ser menor o igual al precio máximo</string>
+    <string name="product_saved">Producto guardado</string>
+    <string name="product_updated">Producto actualizado</string>
+    <string name="product_deleted">Producto eliminado</string>
+    <string name="formatted_price">$%.2f</string>
+    <string name="filter_by_price">Filtrar por precio</string>
+    <string name="filter">Filtrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete_product">Eliminar producto</string>
+    <string name="confirm_delete">¿Estás seguro de que quieres eliminar este producto?</string>
+    <string name="delete">Eliminar</string>
+    <string name="edit_product">Editar Producto</string>
+    <string name="back">Volver</string>
+
+    <!-- New Resource -->
+    <string name="product_load_error">No se encontraron productos</string>
+</resources>

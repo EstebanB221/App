@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFFFFF">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp">
+
+        <!-- Encabezado (fuera del CardView) -->
+        <LinearLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fabBackToHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:contentDescription="Volver a inicio"
+                android:src="@android:drawable/ic_menu_revert"
+                app:backgroundTint="@android:color/holo_blue_light"/>
+
+            <TextView
+                android:id="@+id/header_txt"
+                android:layout_width="246dp"
+                android:layout_height="59dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="Agendar Nueva Cita"
+                android:textColor="#000000"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/logo_background_1"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="8dp"
+            app:layout_constraintTop_toBottomOf="@id/headerLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp">
+
+                <!-- Sección de Información Personal -->
+                <TextView
+                    android:id="@+id/sectionPersonal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Información Personal"
+                    android:textSize="16sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Nombre - EditText mejorado -->
+                <TextView
+                    android:id="@+id/labelName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre completo"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintTop_toBottomOf="@id/sectionPersonal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <EditText
+                    android:id="@+id/editTextName"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:hint="Ingrese su nombre completo"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:inputType="textPersonName"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelName"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Email - EditText mejorado -->
+                <TextView
+                    android:id="@+id/labelEmail"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Correo electrónico"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/editTextName"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <EditText
+                    android:id="@+id/editTextEmail"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:hint="ejemplo@dominio.com"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:inputType="textEmailAddress"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelEmail"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Teléfono - EditText mejorado -->
+                <TextView
+                    android:id="@+id/labelPhone"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Teléfono"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/editTextEmail"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <EditText
+                    android:id="@+id/editTextPhone"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:hint="Ingrese su número telefónico"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:inputType="phone"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelPhone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Sección Detalles de la Cita -->
+                <TextView
+                    android:id="@+id/sectionAppointment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Detalles de la Cita"
+                    android:textSize="16sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    app:layout_constraintTop_toBottomOf="@id/editTextPhone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Tipo de Cita (Spinner mejorado) -->
+                <TextView
+                    android:id="@+id/labelAppointmentType"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Tipo de cita"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintTop_toBottomOf="@id/sectionAppointment"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <Spinner
+                    android:id="@+id/spinnerAppointmentType"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:spinnerMode="dropdown"
+                    android:popupBackground="@color/logo_background_1"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelAppointmentType"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Servicio (Spinner mejorado) -->
+                <TextView
+                    android:id="@+id/labelService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Servicio"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/spinnerAppointmentType"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <Spinner
+                    android:id="@+id/spinnerService"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:spinnerMode="dropdown"
+                    android:popupBackground="@color/logo_background_1"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelService"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Fecha - EditText mejorado -->
+                <TextView
+                    android:id="@+id/labelDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Fecha"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/spinnerService"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <EditText
+                    android:id="@+id/editTextDate"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:hint="Seleccione la fecha"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelDate"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Hora - EditText mejorado -->
+                <TextView
+                    android:id="@+id/labelTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Hora"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/editTextDate"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <EditText
+                    android:id="@+id/editTextTime"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:hint="Seleccione la hora"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:elevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/labelTime"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Campo Dirección - EditText mejorado -->
+                <TextView
+                    android:id="@+id/labelAddress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Dirección"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/editTextTime"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <EditText
+                    android:id="@+id/editTextAddress"
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/edittext_white_rounded"
+                    android:gravity="top|start"
+                    android:hint="Ingrese la dirección del servicio"
+                    android:inputType="textMultiLine"
+                    android:textColor="#000000"
+                    android:padding="16dp"
+                    android:textSize="14sp"
+                    android:elevation="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/labelAddress" />
+
+                <!-- Botones -->
+                <LinearLayout
+                    android:id="@+id/buttonContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    app:layout_constraintTop_toBottomOf="@id/editTextAddress"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <Button
+                        android:id="@+id/btnCancel"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:text="CANCELAR"
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="@color/gray_dark"
+                        android:textAllCaps="false"
+                        android:textSize="12sp"
+                        android:elevation="4dp"/>
+
+                    <Button
+                        android:id="@+id/btnSchedule"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="AGENDAR CITA"
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="#4CAF50"
+                        android:textAllCaps="false"
+                        android:textSize="12sp"
+                        android:elevation="4dp"/>
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

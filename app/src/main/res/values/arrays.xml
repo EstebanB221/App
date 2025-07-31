@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="tipos_cita">
+        <item>Seleccione tipo</item>
+        <item>Salón</item>
+        <item>Domicilio</item>
+    </string-array>
+
+    <string-array name="tipo">
+        <item>Seleccione tipo</item>
+        <item>Producto</item>
+        <item>servicio</item>
+    </string-array>
+
+    <string-array name="servicios">
+        <item>Seleccione servicio</item>
+        <item>Tinte</item>
+        <item>Corte hombre</item>
+        <item>Corte mujer</item>
+        <item>Peinado</item>
+        <item>Uñas</item>
+        <item>Maquillaje</item>
+    </string-array>
+</resources>
