@@ -40,7 +40,7 @@
         <activity
             android:name=".Home_Activity"
             android:exported="false"
-            android:screenOrientation="portrait" /> <!-- Actividades de funcionalidades -->
+            android:screenOrientation="portrait" /> 
         <activity
             android:name=".Agenda_Activity"
             android:exported="false" />
@@ -75,7 +75,7 @@
             android:exported="false" />
         <activity
             android:name=".UploadImageActivity"
-            android:exported="false" /> <!-- Configuraciones de API -->
+            android:exported="false" />
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAOZ9fprAKxFUB7UUvAK0ueVYgF7CFpaCU" />

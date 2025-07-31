@@ -69,6 +69,30 @@
     <string name="edit_product">Editar Producto</string>
     <string name="back">Volver</string>
 
+        <!-- Login -->
+
+        <string name="email_hint">Correo Electrónico</string>
+        <string name="password_hint">Contraseña</string>
+
+        <string name="register_link">¿No tienes cuenta? Regístrate</string>
+        <string name="recover_link">¿Olvidaste tu contraseña?</string>
+        <string name="email_content_description">Campo para ingresar correo electrónico</string>
+        <string name="password_content_description">Campo para ingresar contraseña</string>
+        <string name="register_content_description">Enlace para registrarse</string>
+        <string name="recover_content_description">Enlace para recuperar contraseña</string>
+
+        <!-- Register -->
+
+        <string name="full_name_hint">Nombre Completo</string>
+        <string name="confirm_password_hint">Confirmar Contraseña</string>
+
+        <string name="login_link">¿Ya tienes cuenta? Inicia Sesión</string>
+        <string name="full_name_content_description">Campo para ingresar nombre completo</string>
+        <string name="confirm_password_content_description">Campo para confirmar contraseña</string>
+        <string name="login_content_description">Enlace para iniciar sesión</string>
+
+        <string name="recover_button">Enviar Enlace</string>
+
     <!-- New Resource -->
     <string name="product_load_error">No se encontraron productos</string>
 </resources>

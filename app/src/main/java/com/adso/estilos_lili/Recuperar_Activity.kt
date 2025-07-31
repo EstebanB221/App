@@ -35,8 +35,8 @@ class Recuperar_Activity : AppCompatActivity() {
     }
 
     private fun setupViews() {
-        binding.recuperarButton.setOnClickListener {
-            val email = binding.recEmail.text.toString().trim()
+        binding.btnRecover.setOnClickListener {
+            val email = binding.edtEmail.text.toString().trim()
             when {
                 email.isEmpty() -> showError("Por favor, ingrese un correo electrónico")
                 !isValidEmail(email) -> showError("Ingrese un correo electrónico válido")
@@ -45,7 +45,7 @@ class Recuperar_Activity : AppCompatActivity() {
             }
         }
 
-        binding.backToLoginFromRec.setOnClickListener {
+        binding.tvLogin.setOnClickListener {
             finish()
         }
     }
@@ -65,12 +65,12 @@ class Recuperar_Activity : AppCompatActivity() {
 
     private fun resetPassword(email: String) {
         showProgress(true)
-        binding.recuperarButton.isEnabled = false
+        binding.btnRecover.isEnabled = false
 
         auth.sendPasswordResetEmail(email)
             .addOnCompleteListener(this) { task ->
                 showProgress(false)
-                binding.recuperarButton.isEnabled = true
+                binding.btnRecover.isEnabled = true
 
                 if (task.isSuccessful) {
                     showSuccess("Enlace de recuperación enviado a $email")
@@ -94,7 +94,7 @@ class Recuperar_Activity : AppCompatActivity() {
 
     private fun showProgress(show: Boolean) {
         binding.progressBar.visibility = if (show) View.VISIBLE else View.GONE
-        binding.recoverLayout.alpha = if (show) 0.5f else 1f
+
     }
 
     private fun showError(message: String) {

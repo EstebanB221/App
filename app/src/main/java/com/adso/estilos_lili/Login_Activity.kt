@@ -72,10 +72,10 @@ class Login_Activity : AppCompatActivity() {
             }
         }
 
-        binding.registrarse.setOnClickListener {
+        binding.tvRegister.setOnClickListener {
             startActivity(Intent(this, Registrar_Activity::class.java))
         }
-        binding.recuperar.setOnClickListener {
+        binding.tvRecover.setOnClickListener {
             startActivity(Intent(this, Recuperar_Activity::class.java))
         }
     }
@@ -219,7 +219,6 @@ class Login_Activity : AppCompatActivity() {
 
     private fun showProgress(show: Boolean) {
         binding.progressBar.visibility = if (show) View.VISIBLE else View.GONE
-        binding.loginLayout.alpha = if (show) 0.5f else 1f
     }
 
     private fun clearLoginFields() {

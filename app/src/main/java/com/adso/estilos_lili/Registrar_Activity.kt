@@ -7,27 +7,17 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.adso.estiloslili.databinding.ActivityRegistrarBinding
-import com.google.android.recaptcha.Recaptcha
-import com.google.android.recaptcha.RecaptchaAction
-import com.google.android.recaptcha.RecaptchaClient
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ktx.database
 import com.google.firebase.ktx.Firebase
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 
 class Registrar_Activity : AppCompatActivity() {
 
     private var binding: ActivityRegistrarBinding? = null
     private var auth: FirebaseAuth? = null
     private var database: FirebaseDatabase? = null
-    private var recaptchaClient: RecaptchaClient? = null
-    private var isCaptchaVerified = false
-    private val siteKey = "6LdfYJQrAAAAABGRu_MbDu1osj_BxZMjZ8RFJtUA"// Replace with your reCAPTCHA Enterprise site key
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,73 +42,34 @@ class Registrar_Activity : AppCompatActivity() {
             showError("Error conectando con el servidor: ${e.message}")
         }
 
-        // Initialize reCAPTCHA Enterprise client
-        CoroutineScope(Dispatchers.Main).launch {
-            try {
-                recaptchaClient = Recaptcha.getClient(application, siteKey).await()
-                Log.d("Registrar_Activity", "reCAPTCHA client initialized successfully")
-            } catch (e: Exception) {
-                Log.e("Registrar_Activity", "Error initializing reCAPTCHA client: ${e.message}", e)
-                showError("Error al inicializar CAPTCHA: ${e.message}")
-            }
-        }
-
         setupViews()
     }
 
     private fun setupViews() {
-        binding?.captchaButton?.setOnClickListener {
-            Log.d("Registrar_Activity", "CAPTCHA button clicked")
-            verifyCaptcha()
-        }
-
         binding?.registrar?.setOnClickListener {
             Log.d("Registrar_Activity", "Registrar button clicked")
-            if (!isCaptchaVerified) {
-                showError("Por favor, verifica el CAPTCHA primero")
-                return@setOnClickListener
-            }
-
-            val name = binding?.name?.text.toString().trim()
-            val email = binding?.email?.text.toString().trim()
-            val password = binding?.Password?.text.toString().trim()
+            val name = binding?.edtFullName?.text.toString().trim()
+            val email = binding?.edtEmail?.text.toString().trim()
+            val password = binding?.edtPassword?.text.toString().trim()
+            val confirmPassword = binding?.registrar?.text.toString().trim()
 
             when {
-                name.isEmpty() || email.isEmpty() || password.isEmpty() ->
+                name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ->
                     showError("Por favor, complete todos los campos")
                 !isValidEmail(email) ->
                     showError("Por favor, ingrese un correo electrónico válido")
                 password.length < 6 ->
                     showError("La contraseña debe tener al menos 6 caracteres")
+                password != confirmPassword ->
+                    showError("Las contraseñas no coinciden")
                 else -> registerUser(name, email, password)
             }
         }
-    }
 
-    private fun verifyCaptcha() {
-        showProgress(true)
-        binding?.captchaButton?.isEnabled = false
-
-        CoroutineScope(Dispatchers.Main).launch {
-            try {
-                val token = recaptchaClient?.execute(RecaptchaAction.SIGNUP)?.await()
-                if (token != null) {
-                    Log.d("Registrar_Activity", "reCAPTCHA token received: $token")
-                    isCaptchaVerified = true
-                    binding?.registrar?.isEnabled = true
-                    showSuccess("CAPTCHA verificado exitosamente")
-                } else {
-                    showError("Error en la verificación CAPTCHA")
-                }
-            } catch (e: Exception) {
-                Log.e("Registrar_Activity", "reCAPTCHA verification failed: ${e.message}", e)
-                showError("Error en CAPTCHA: ${e.message}")
-                isCaptchaVerified = false
-                binding?.registrar?.isEnabled = false
-            } finally {
-                showProgress(false)
-                binding?.captchaButton?.isEnabled = true
-            }
+        binding?.tvLogin?.setOnClickListener {
+            Log.d("Registrar_Activity", "Back to Login clicked")
+            startActivity(Intent(this, Login_Activity::class.java))
+            finish()
         }
     }
 
@@ -192,8 +143,7 @@ class Registrar_Activity : AppCompatActivity() {
     private fun showProgress(show: Boolean) {
         try {
             binding?.progressBar?.visibility = if (show) View.VISIBLE else View.GONE
-            binding?.registerLayout?.alpha = if (show) 0.5f else 1f
-            binding?.registerLayout?.isEnabled = !show
+
         } catch (e: Exception) {
             Log.e("Registrar_Activity", "Error showing/hiding progress: ${e.message}", e)
         }
