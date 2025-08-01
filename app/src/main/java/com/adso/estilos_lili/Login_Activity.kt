@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.text.InputType
 import android.util.Log
 import android.view.MotionEvent
@@ -37,13 +38,14 @@ class Login_Activity : AppCompatActivity() {
         try {
             auth = Firebase.auth
             database = Firebase.database
-            // Deshabilitar persistencia para evitar caché problemático
-            FirebaseDatabase.getInstance().setPersistenceEnabled(false)
         } catch (e: Exception) {
             Log.e("FirebaseInit", "Error inicializando Firebase: ${e.message}")
-            showError("Error inicializando la aplicación. Reinicia la app.")
-            finish()
-            return
+            if (!isInternetAvailable()) {
+                showError("Sin conexión a Internet. Verifica tu conexión e intenta de nuevo.")
+            } else {
+                showError("Error inicializando la aplicación. Verifica tu conexión e intenta de nuevo.")
+            }
+            return // Don't finish(), allow retry
         }
 
         setupViews()
@@ -132,7 +134,7 @@ class Login_Activity : AppCompatActivity() {
                 if (!isInternetAvailable()) {
                     "Sin conexión a Internet. Verifica tu conexión"
                 } else {
-                    Handler().postDelayed({
+                    Handler(Looper.getMainLooper()).postDelayed({
                         loginUser(email, password, attempt + 1)
                     }, 2000)
                     "Problema de conexión. Intentando nuevamente (${attempt}/3)..."
@@ -148,7 +150,7 @@ class Login_Activity : AppCompatActivity() {
     }
 
     private fun setupTimeoutHandler() {
-        Handler().postDelayed({
+        Handler(Looper.getMainLooper()).postDelayed({
             if (!binding.ingresar.isEnabled) {
                 showError("Tiempo de espera agotado. Verifica tu conexión")
                 showProgress(false)

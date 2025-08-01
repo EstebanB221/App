@@ -1,9 +1,10 @@
-
 package com.adso.estiloslili
 
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.widget.Button
@@ -199,12 +200,14 @@ class Home_Activity : AppCompatActivity() {
             Log.d("HomeActivity", "Logout button clicked")
             try {
                 auth.signOut()
-                val intent = Intent(this, Login_Activity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                }
-                startActivity(intent)
-                finish()
-                showToast("Sesión cerrada")
+                Handler(Looper.getMainLooper()).postDelayed({
+                    val intent = Intent(this, Login_Activity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                    startActivity(intent)
+                    finish()
+                    showToast("Sesión cerrada")
+                }, 500) // 500ms delay
             } catch (e: Exception) {
                 Log.e("HomeActivity", "Error during logout: ${e.message}")
                 showToast("Error al cerrar sesión: ${e.message}")

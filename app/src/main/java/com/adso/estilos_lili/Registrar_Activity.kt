@@ -51,7 +51,7 @@ class Registrar_Activity : AppCompatActivity() {
             val name = binding?.edtFullName?.text.toString().trim()
             val email = binding?.edtEmail?.text.toString().trim()
             val password = binding?.edtPassword?.text.toString().trim()
-            val confirmPassword = binding?.registrar?.text.toString().trim()
+            val confirmPassword = binding?.edtConfirmPassword?.text.toString().trim()
 
             when {
                 name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ->
